@@ -1,0 +1,52 @@
+function crearAppJoyeria() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  const hojas = {
+    "Salarios": [
+      "ID_Salario","Puesto","Salario_Min","Salario_Max","Salario_Asignado","Mes","Estado"
+    ],
+    "Proveedores": [
+      "ID_Proveedor","Nombre","Pais","Unidades","Dinero_Gastado","Moneda"
+    ],
+    "Gastos": [
+      "ID_Gasto","Categoria","Costo_Min","Costo_Max","Costo_Final","Mes"
+    ],
+    "Productos": [
+      "ID_Producto","Categoria","Producto","Peso_g","Precio_sin_IVA","IVA","Precio_Final","Stock"
+    ],
+    "Facturas": [
+      "Numero_Factura","Fecha","Cliente","Productos","Total_sin_IVA","IVA","Total_con_IVA","Mes"
+    ],
+    "Recibos": [
+      "Numero_Recibo","Numero_Factura","Monto","Fecha","Metodo_Pago"
+    ]
+  };
+
+  // Crear hojas y encabezados
+  for (let nombre in hojas) {
+    let hoja = ss.getSheetByName(nombre);
+    if (!hoja) {
+      hoja = ss.insertSheet(nombre);
+    } else {
+      hoja.clear();
+    }
+    hoja.getRange(1,1,1,hojas[nombre].length).setValues([hojas[nombre]]);
+    hoja.getRange("A1:Z1").setFontWeight("bold");
+  }
+
+  // Fórmulas automáticas
+  ss.getSheetByName("Productos")
+    .getRange("G2")
+    .setFormula("=E2+F2");
+
+  ss.getSheetByName("Facturas")
+    .getRange("G2")
+    .setFormula("=E2+F2");
+
+  SpreadsheetApp.getUi().alert(
+    "✅ APP DE JOYERÍA CREADA\n\n" +
+    "Hojas listas:\n" +
+    "- Salarios\n- Proveedores\n- Gastos\n- Productos\n- Facturas\n- Recibos\n\n" +
+    "Ahora puedes crear la app gratis con AppSheet."
+  );
+}
